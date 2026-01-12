@@ -13,8 +13,18 @@ return new class extends Migration
     {
         Schema::create('property_images', function (Blueprint $table) {
             $table->id();
+
+            // Image info
+            $table->string('imagePath');     // uploads/properties/xyz.jpg
+            $table->string('altText')->nullable(); // SEO & accessibility
+            $table->boolean('isPrimary')->default(false); // Main image
+
+            // Status
+            $table->boolean('status')->default(true);
+
             $table->timestamps();
         });
+
     }
 
     /**

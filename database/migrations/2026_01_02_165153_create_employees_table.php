@@ -13,13 +13,29 @@ return new class extends Migration
     {
         Schema::create('employees', function (Blueprint $table) {
             $table->id('employeeId');
-            $table->string('firstName');
-            $table->string('lastName');
-            $table->string('mobileNumber');
-            $table->string('email');
+
+            // Personal Info
+            $table->string('firstName', 100);
+            $table->string('lastName', 100)->nullable();
+
+            // Contact Info
+            $table->string('mobileNumber', 20)->unique();
+            $table->string('email')->unique();
+
+            // Authentication
             $table->string('password');
+
+            // Role & Status
+            // $table->enum('role', ['manager', 'agent', 'staff'])->default('staff');
+            // $table->enum('status', ['active', 'inactive'])->default('active');
+
+            // Optional fields
+            // $table->string('profileImage')->nullable();
+            // $table->timestamp('lastLoginAt')->nullable();
+
             $table->timestamps();
         });
+
     }
 
     /**

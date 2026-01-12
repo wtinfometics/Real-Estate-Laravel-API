@@ -13,13 +13,29 @@ return new class extends Migration
     {
         Schema::create('admins', function (Blueprint $table) {
             $table->id('adminId');
-            $table->string('firstName');
-            $table->string('lastName');
-            $table->string('mobileNumber');
-            $table->string('email');
+
+            // Personal Info
+            $table->string('firstName', 100);
+            $table->string('lastName', 100)->nullable();
+
+            // Contact Info
+            $table->string('mobileNumber', 20)->unique();
+            $table->string('email')->unique();
+
+            // Authentication
             $table->string('password');
+
+            // Admin Level & Status
+            // $table->enum('role', ['super_admin', 'admin'])->default('admin');
+            // $table->enum('status', ['active', 'inactive'])->default('active');
+
+            // Security & Tracking
+            // $table->timestamp('lastLoginAt')->nullable();
+            // $table->string('profileImage')->nullable();
+
             $table->timestamps();
         });
+
     }
 
     /**

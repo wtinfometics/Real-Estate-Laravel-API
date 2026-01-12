@@ -12,7 +12,10 @@ return new class extends Migration
     public function up(): void
     {
         Schema::create('property_features', function (Blueprint $table) {
-            $table->id();
+            $table->id('propertyFeatureId');
+            $table->string('propertyId');
+            $table->string('propertyName');
+            $table->string('propertyResult');
             $table->timestamps();
         });
     }

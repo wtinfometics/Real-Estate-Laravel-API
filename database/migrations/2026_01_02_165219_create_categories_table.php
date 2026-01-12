@@ -12,9 +12,21 @@ return new class extends Migration
     public function up(): void
     {
         Schema::create('categories', function (Blueprint $table) {
-            $table->id();
+            $table->id('categoryId');
+
+            // Basic Info
+            $table->string('name', 100);
+            $table->string('slug')->unique();
+
+            // Media
+            $table->string('image')->nullable();
+
+            // Status
+            $table->enum('status', ['active', 'inactive'])->default('active');
+
             $table->timestamps();
         });
+
     }
 
     /**
